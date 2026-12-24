@@ -19,12 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Pasar las pruebas en un navegador de verdad
-        run: |
-          python3 -m http.server 8123 >/dev/null 2>&1 &
-          sleep 2
-          timeout 240 google-chrome --headless=new --no-sandbox --disable-gpu --window-size=1200,1000 --virtual-time-budget=180000 --dump-dom http://localhost:8123/pruebas/ > salida.html
-          sed -n '/<pre id="resultado">/,/<\/pre>/p' salida.html
-          grep -q 'TODO-BIEN' salida.html
+        run: python3 pruebas/pasar.py
 
   publicar:
     needs: probar

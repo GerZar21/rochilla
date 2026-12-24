@@ -71,4 +71,4 @@ rehab-lca/
 **Para cambiar algo**
 - Ejercicios, dosis, criterios o plazos: `app/protocolo.js`.
 - Al publicar, sube el número de versión a la vez en `app/sw.js` (`CACHE` y los `?v=`) y en los `?v=` de `app/index.html`. Una prueba comprueba que coinciden.
-- Para pasar las pruebas en el PC: `py -m http.server 8123` en esta carpeta y abrir http://localhost:8123/pruebas/.
+- Para pasar las pruebas en el PC: `py pruebas/pasar.py` en esta carpeta.

@@ -1,14 +1,14 @@
 'use strict';
 /* Pruebas de Rochilla, sin nada que instalar: abren la app de verdad en un marco, la tocan y miran qué pasa.
-   En el PC: desde la carpeta del proyecto, «py -m http.server 8123» y abrir http://localhost:8123/pruebas/
+   En el PC: «py pruebas/pasar.py» desde la carpeta del proyecto. Para verlas en pantalla, «py -m http.server 8123» y
+   abrir http://localhost:8123/pruebas/
    En GitHub se pasan solas antes de publicar (.github/workflows/pages.yml): si algo falla, la web no se toca.
    Todos los datos son inventados. */
 const CLAVE = 'rehablca.v1';
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const z = n => String(n).padStart(2, '0');
 const dia = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
-/* Espera a que algo pase de verdad (leer archivos o la base de fotos). El fetch da tiempo real también cuando el navegador
-   de GitHub adelanta el reloj. */
+/* Espera a que algo pase de verdad (leer archivos o la base de fotos). */
 const hasta = async (fn, que) => { for (let i = 0; i < 80; i++) { if (fn()) return; await fetch('../app/manifest.webmanifest', { cache: 'no-store' }).then(r => r.text()); await espera(25); } throw new Error(que); };
 const igual = (a, b, que) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${que}: sale ${JSON.stringify(a)} y debería ser ${JSON.stringify(b)}`); };
 const cierto = (x, que) => { if (!x) throw new Error(que); };
@@ -184,4 +184,5 @@ const PRUEBAS = {
   }
   Object.keys(localStorage).filter(k => k.startsWith(CLAVE)).forEach(k => localStorage.removeItem(k)); document.querySelectorAll('iframe').forEach(f => f.remove());
   out.textContent += mal ? `\nHAN-FALLADO ${mal} de ${n}\n` : `\nTODO-BIEN ${n} pruebas\n`; document.title = mal ? 'Fallan ' + mal : 'Todo bien';
+  if (location.search === '?avisa') fetch('/resultado', { method: 'POST', body: out.textContent });
 })();
