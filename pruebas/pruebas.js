@@ -105,6 +105,10 @@ const PRUEBAS = {
     const dt = new a.w.DataTransfer(); dt.items.add(new a.w.File([JSON.stringify(copia)], 'c.json', { type: 'application/json' })); const inp = a.q('#importar-input'); inp.files = dt.files; inp.dispatchEvent(new a.w.Event('change', { bubbles: true }));
     await hasta(() => a.S()?.perfil?.situacion === 'operado', 'no se recupera'); await hasta(() => a.texto().includes('Día 9'), 'no entra en Hoy');
   },
+  'el icono creado desde la pantalla de instalar abre en Hoy': async () => {
+    const a = await abrir(operada(9), '#instalar'); igual(a.ev('hashActual()'), 'hoy', 'dirección'); cierto(a.q('#volver').hidden, 'sale «volver»'); cierto(a.texto().includes('Día 9'), 'no abre Hoy');
+    localStorage.setItem(CLAVE + '.portada', dia(0)); const f = document.querySelector('iframe'), otra = new Promise(r => { f.onload = r; }); f.contentWindow.location.replace('../app/index.html?x=2#instalar'); await otra; await espera(80); cierto(f.contentDocument.querySelector('#volver').hidden && f.contentDocument.querySelector('.hoy-cab'), 'la segunda vez del día no abre Hoy');
+  },
   'con una alarma o un bloqueo, la sesión a medias tampoco sigue igual': async () => {
     const a = await abrir(operada(30, {}, [], { checkins: [chequeo(0)] }, 'f2')); a.ev('empezarSesion("rehab"); S.sesionActual.idx = 3; guardar()'); await a.ir('hoy');
     a.ev('S.checkins[0].alertas = ["gemelo"]; guardar(); empezarSesion("rehab")'); await espera(60); igual(a.ev('UI.ruta'), 'alarma', 'con alarma'); a.ev('empezarSesion("fuerza")'); await espera(60); igual(a.ev('UI.ruta'), 'alarma', 'resto del cuerpo');

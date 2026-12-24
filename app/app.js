@@ -2707,6 +2707,8 @@ ACC.empezar = () => {
 /* ---------- Arranque ---------- */
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+/* El icono del iPhone abre siempre la dirección con la que se creó, que puede ser la de instalar o la del formulario */
+if (S.perfil && ['instalar', 'bienvenida'].includes(hashActual())) { try { history.replaceState(null, '', location.href.replace(/#.*$/, '') + '#hoy'); NAVEG.pila = ['hoy']; } catch (e) { /* se queda donde estaba */ } }
 pintar();
 abrirPortada();
 if (aviso0) avisarTrasPortada(aviso0);

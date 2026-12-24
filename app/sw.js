@@ -1,6 +1,6 @@
 /* Funcionamiento sin conexión: primero la red (para tener siempre la última versión) y, si no hay, la copia guardada. */
-const CACHE = 'mi-rodilla-v7'; /* el prefijo es interno (nombre antiguo de la app); solo se sube el número */
-const ARCHIVOS = ['./', './index.html', './estilos.css?v=7', './app.js?v=7', './protocolo.js?v=7', './aprender.js?v=7', './dibujos.js?v=7', './manifest.webmanifest', './iconos/icono-192.png', './iconos/icono-180.png', './iconos/icono-512.png', './iconos/icono-512-maskable.png', './iconos/logo.svg'];
+const CACHE = 'mi-rodilla-v8'; /* el prefijo es interno (nombre antiguo de la app); solo se sube el número */
+const ARCHIVOS = ['./', './index.html', './estilos.css?v=8', './app.js?v=8', './protocolo.js?v=8', './aprender.js?v=8', './dibujos.js?v=8', './manifest.webmanifest', './iconos/icono-192.png', './iconos/icono-180.png', './iconos/icono-512.png', './iconos/icono-512-maskable.png', './iconos/logo.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
