@@ -1,5 +1,4 @@
-# Publica la carpeta app/ en GitHub Pages cada vez que se suben cambios a main.
-name: Publicar en GitHub Pages
+name: Probar y publicar
 
 on:
   push:
@@ -8,24 +7,40 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  publicar:
+  probar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pasar las pruebas en un navegador de verdad
+        run: |
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 2
+          timeout 240 google-chrome --headless=new --no-sandbox --disable-gpu --window-size=1200,1000 --virtual-time-budget=180000 --dump-dom http://localhost:8123/pruebas/ > salida.html
+          sed -n '/<pre id="resultado">/,/<\/pre>/p' salida.html
+          grep -q 'TODO-BIEN' salida.html
+
+  publicar:
+    needs: probar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
+      url: ${{ steps.publicar.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app
-      - id: despliegue
+      - id: publicar
         uses: actions/deploy-pages@v4
